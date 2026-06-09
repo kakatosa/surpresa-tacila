@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Tácila ❤️</title>
+<style>
+body{margin:0;background:#111;color:white;font-family:Arial;overflow:hidden}
+#inicio,#fim{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+button{padding:20px 40px;border-radius:50px;border:none;font-size:24px}
+.heart{position:fixed;color:#ff6b81;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+#foto{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);background:white;padding:10px 10px 50px;border-radius:5px;max-width:80vw}
+#foto img{max-width:100%;max-height:70vh}
+#fim{display:none;background:rgba(0,0,0,.7)}
+</style></head><body>
+<div id="inicio"><button onclick="start()">▶</button><p>Não aperte esse botão...</p></div>
+<div id="foto"><img id="img"></div>
+<div id="fim"><h2>Oi amor!</h2><p>essa cartinha é diferente, fiz ela especialmente pensando em você o amor da minha vida... uma coisa "Raitech" tecnologica kkkkkkkkkkk bem cara de nerd, mas eu sei que você gosta de eu assim... esse dia 12 não poderia ser diferente uma carta para minha eterna namorada.<br><br><b>Eu te amo Tácila. ❤️</b></p></div>
+<div id="musica"></div>
+<script>
+const fotos=["fotos/foto1.jpeg","fotos/foto2.jpeg","fotos/foto3.jpeg","fotos/foto4.jpeg","fotos/foto5.jpeg","fotos/foto6.jpeg","fotos/foto7.jpeg","fotos/foto8.jpeg","fotos/foto9.jpeg","fotos/foto10.jpeg","fotos/foto11.jpeg","fotos/foto12.jpeg","fotos/foto13.jpeg","fotos/foto14.jpeg"];
+function chuva(){
+ let h=document.createElement('div');
+ h.className='heart'; h.innerHTML='❤️';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(20+Math.random()*20)+'px';
+ h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+}
+setInterval(chuva,300);
+
+function start(){
+document.getElementById('inicio').style.display='none';
+document.getElementById('musica').innerHTML=`<iframe width="0" height="0" src="https://www.youtube.com/embed/ZMlYE536b98?autoplay=1&loop=1&playlist=ZMlYE536b98" allow="autoplay"></iframe>`;
+show(0);
+}
+
+function show(i){
+ if(i>=fotos.length){document.getElementById('foto').style.display='none';document.getElementById('fim').style.display='flex';return;}
+ document.getElementById('foto').style.display='block';
+ document.getElementById('img').src=fotos[i];
+ document.getElementById('foto').style.transform=`translate(-50%,-50%) rotate(${Math.random()*20-10}deg)`;
+ setTimeout(()=>show(i+1),3000);
+}
+</script></body></html>
